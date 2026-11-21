@@ -1496,10 +1496,11 @@
     "authors": [
       "Steve Bate <svc-fep@stevebate.net>"
     ],
-    "status": "DRAFT",
-    "discussionsTo": "https://codeberg.org/steve-bate/fep/issues",
+    "status": "WITHDRAWN",
     "dateReceived": "2026-03-14",
+    "dateWithdrawn": "2026-11-21",
     "trackingIssue": "https://codeberg.org/fediverse/fep/issues/778",
+    "discussionsTo": "https://github.com/steve-bate/fep-3ab2-event-streaming-api/issues",
     "title": "ActivityPub Event Streaming API",
     "implementations": 0
   },
@@ -1553,12 +1554,13 @@
     "authors": [
       "Steve Bate <svc-fep@stevebate.net>"
     ],
-    "status": "DRAFT",
-    "discussionsTo": "https://codeberg.org/steve-bate/fep/issues",
+    "status": "WITHDRAWN",
     "dateReceived": "2026-03-17",
+    "dateWithdrawn": "2026-11-21",
     "trackingIssue": "https://codeberg.org/fediverse/fep/issues/790",
+    "discussionsTo": "https://github.com/steve-bate/fep-c195-jsonpath-filtering/issues",
     "title": "JSONPath Filtering for ActivityPub Collection Retrieval",
-    "implementations": 1
+    "implementations": 0
   },
   {
     "slug": "f011",
@@ -1566,12 +1568,13 @@
     "authors": [
       "Steve Bate <svc-fep@stevebate.net>"
     ],
-    "status": "DRAFT",
-    "discussionsTo": "https://codeberg.org/steve-bate/fep/issues",
+    "status": "WITHDRAWN",
     "dateReceived": "2026-03-17",
+    "dateWithdrawn": "2026-11-21",
     "trackingIssue": "https://codeberg.org/fediverse/fep/issues/791",
+    "discussionsTo": "https://github.com/steve-bate/fep-f011-search-query-syntax/issues",
     "title": "Full-Text Search Query Syntax for ActivityPub",
-    "implementations": 1
+    "implementations": 0
   },
   {
     "slug": "c81b",
@@ -1595,12 +1598,13 @@
     "authors": [
       "Steve Bate <svc-fep@stevebate.net>"
     ],
-    "status": "DRAFT",
-    "discussionsTo": "https://codeberg.org/steve-bate/fep/issues",
+    "status": "WITHDRAWN",
     "dateReceived": "2026-03-19",
+    "dateWithdrawn": "2026-11-21",
     "trackingIssue": "https://codeberg.org/fediverse/fep/issues/796",
+    "discussionsTo": "https://github.com/steve-bate/fep-a1d1-activitypub-patch/issues",
     "title": "ActivityPub Patch",
-    "implementations": 1
+    "implementations": 0
   },
   {
     "slug": "7b29",
@@ -1649,10 +1653,11 @@
       "Steve Bate <svc-fep@stevebate.net>"
     ],
     "type": "informational",
-    "status": "DRAFT",
-    "discussionsTo": "https://codeberg.org/steve-bate/fep/issues",
+    "status": "WITHDRAWN",
     "dateReceived": "2026-04-22",
+    "dateWithdrawn": "2026-11-21",
     "trackingIssue": "https://codeberg.org/fediverse/fep/issues/832",
+    "discussionsTo": "https://github.com/steve-bate/fep-35b7-fediverse-terminology/issues",
     "title": "Fediverse Servers, Instances, and Tenants",
     "implementations": 0
   },
@@ -1662,12 +1667,13 @@
       "Steve Bate <svc-fep@stevebate.net>"
     ],
     "type": "implementation",
-    "status": "DRAFT",
-    "discussionsTo": "https://codeberg.org/steve-bate/fep/issues",
+    "status": "WITHDRAWN",
     "dateReceived": "2026-04-24",
+    "dateWithdrawn": "2026-11-21",
     "trackingIssue": "https://codeberg.org/fediverse/fep/issues/836",
+    "discussionsTo": "https://github.com/steve-bate/fep-ae49-semantic-routing/issues",
     "title": "Semantic Routing for ActivityPub",
-    "implementations": 3
+    "implementations": 0
   },
   {
     "slug": "baf5",
