@@ -18,7 +18,7 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "8a8e"
+        "@value": "EventStatusType"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#seeAlso": [

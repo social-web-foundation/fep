@@ -4,7 +4,7 @@
    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
 >
   <rdf:Description rdf:about="https://w3id.org/fep/8a8e/timezone">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
     <rdfs:label xml:lang="en">The timezone of an Event</rdfs:label>
     <rdfs:comment xml:lang="en">Indicates the timezone for which the time(s) indicated in the event are given. The value provided should be among those listed in the IANA Time Zone Database.</rdfs:comment>
     <rdfs:isDefinedBy rdf:resource="https://w3id.org/fep/8a8e"/>

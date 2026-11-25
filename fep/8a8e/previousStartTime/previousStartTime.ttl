@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/fep/8a8e/previousStartTime> a owl:DatatypeProperty ;
-	rdfs:label "The event previous start time."@en ;
+	rdfs:label "The event's previous start time."@en ;
 	rdfs:comment "The events previous start time is the old start time before an event got postponed or rescheduled."@en ;
 	rdfs:domain as:Event ;
 	rdfs:isDefinedBy <https://w3id.org/fep/8a8e> ;

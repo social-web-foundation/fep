@@ -1,0 +1,17 @@
+@prefix as: <https://www.w3.org/ns/activitystreams#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/fep/8a8e/eventCommerciality> a owl:DatatypeProperty ;
+	rdfs:label "Whether the event is organized for commercial purposes"@en ;
+	rdfs:comment """
+      Indicates whether an event is organized for commercial (for-profit) or non-commercial (not-for-profit) purposes.
+      Accepted values: nonCommercial, commercial.
+    """@en ;
+	rdfs:domain as:Event ;
+	rdfs:isDefinedBy <https://w3id.org/fep/8a8e> ;
+	rdfs:range xsd:string ;
+	rdfs:seeAlso <https://w3id.org/fep/8a8e/eventMonetization> ;
+	owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+	owl:minCardinality "0"^^xsd:nonNegativeInteger .
