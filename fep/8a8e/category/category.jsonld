@@ -23,7 +23,7 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "The category of an Event"
+        "@value": "Deprecated legacy category of an Event to ensure some compatibility with old Mobilizon instances."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#range": [

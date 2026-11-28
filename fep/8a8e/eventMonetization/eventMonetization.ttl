@@ -1,0 +1,18 @@
+@prefix as: <https://www.w3.org/ns/activitystreams#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/fep/8a8e/eventMonetization> a owl:DatatypeProperty ;
+	rdfs:label "How visitors pay for the event"@en ;
+	rdfs:comment """
+      Indicates how visitors pay for an event.
+      Accepted values: free, payAsYouWish, fixedPrice.
+    """@en ;
+	rdfs:domain as:Event ;
+	rdfs:isDefinedBy <https://w3id.org/fep/8a8e> ;
+	rdfs:range xsd:string ;
+	rdfs:seeAlso schema:offers ;
+	owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+	owl:minCardinality "0"^^xsd:nonNegativeInteger .

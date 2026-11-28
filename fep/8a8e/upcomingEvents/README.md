@@ -7,7 +7,7 @@ Label
 : Ordered collection of upcoming Events
 
 Comment
-: An ActivityStreams OrderedCollection of Event objects that have a startTime property in the future, sorted by startTime with the earliest first.
+: An ActivityStreams OrderedCollection of Event objects that have either startTime or endTime property in the future, sorted by startTime with the earliest first.
 
 Range
 : An OrderedCollection (@id)

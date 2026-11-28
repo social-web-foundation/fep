@@ -5,7 +5,7 @@
 >
   <rdf:Description rdf:about="https://w3id.org/fep/8a8e/EventStatusType">
     <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
-    <rdfs:label xml:lang="en">8a8e</rdfs:label>
+    <rdfs:label xml:lang="en">EventStatusType</rdfs:label>
     <rdfs:comment xml:lang="en">EventStatusType is an enumeration type whose instances represent several states that an Event may be in.</rdfs:comment>
     <rdfs:subClassOf rdf:resource="https://schema.org/EventStatusType"/>
     <rdfs:seeAlso rdf:resource="https://w3id.org/fep/8a8e/eventStatus"/>

@@ -23,7 +23,7 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "The event previous start time."
+        "@value": "The event's previous start time."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#range": [

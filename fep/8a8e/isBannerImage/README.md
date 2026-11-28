@@ -38,7 +38,6 @@ Example usage of isBannerImage
   "type": "Event",
   "id": "https://example.org/new-year-party",
   "name": "New years party",
-  "organizers": null,
   "startTime": "2014-12-31T23:00:00-08:00",
   "endTime": "2015-01-01T04:00:00-08:00",
   "image": {

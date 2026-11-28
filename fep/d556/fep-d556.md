@@ -16,9 +16,9 @@ Server-level [ActivityPub] actors support server-wide functionality rather than 
 
 ## Terminology
 
-The term *server* is not well-defined. For the purposes of this document, an server is an *origin* [SameOriginPolicy] having the same URL prefix (scheme, host, port). The term does not imply anything about network or software architecture. An server could consist of many server processes behind a load-balancing reverse proxy. Or, inversely, a single server process could host many servers (multi-tenant architecture).
+The term *server* is not well-defined. For the purposes of this document, a server is an *origin* [SameOriginPolicy] having the same URL prefix (scheme, host, port). The term does not imply anything about network or software architecture. A server could consist of many server processes behind a load-balancing reverse proxy. Or, inversely, a single server process could host many servers (multi-tenant architecture).
 
-Some implementations could have multiple actors to support different server-level roles (moderation, administration, etc.). In this document, the term *server-level actor* will be used to describe these kind of actors. The term *Server Actor* or *Application Actor* is a special, but common, case where there is a single server-level actor.
+Some implementations could have multiple actors to support different server-level roles (moderation, administration, etc.). In this document, the term *server-level actor* will be used to describe these kinds of actors. The term *Server Actor* or *Application Actor* is a special, but common, case where there is a single server-level actor.
 
 The term *Server* is used extensively in the [ActivityPub Recommendation][ActivityPub], although it is mostly undefined beyond which activities a server may process. The term is closely related to Mastodon's use of the word *instance*, although this is not the only way the word is used in online discussions.
 
@@ -26,9 +26,9 @@ The term *Server* is used extensively in the [ActivityPub Recommendation][Activi
 
 ## Use Cases
 
-Although this FEP does not define specific uses of server-level actors, it's useful to know how they are, or could be, used in practice. The following are a some potential use cases:
+Although this FEP does not define specific uses of server-level actors, it's useful to know how they are, or could be, used in practice. The following are some potential use cases:
 
-* **Signing Fetch Requests:** This appears to be the most common use case. The requirement for this is a combination of: limiting access to actor profiles by requiring HTTP Signatures (i.e., "authorized fetch") and tightly-coupling actor profiles with their public keys. This results in profile/key fetch loops. ([InstanceActor]). To mitigate this undesirable behavior, one technique is to have a third-party actor (often called an "instance actor") sign every fetch request. Actor discovery is not required for this use case, but it's mentioned here because it appears to be the motiving use case for [FEP-2677], which has some similarities to this one.
+* **Signing Fetch Requests:** This appears to be the most common use case. The requirement for this is a combination of: limiting access to actor profiles by requiring HTTP Signatures (i.e., "authorized fetch") and tightly-coupling actor profiles with their public keys. This results in profile/key fetch loops. ([InstanceActor]). To mitigate this undesirable behavior, one technique is to have a third-party actor (often called an "instance actor") sign every fetch request. Actor discovery is not required for this use case, but it's mentioned here because it appears to be the motivating use case for [FEP-2677], which has some similarities to this one.
 
 * **Relay Support:** A server-level actor can be used for subscribing to a relay (often using an [ActivityPub] `Follow` request) and receiving `inbox` messages.
 
@@ -36,15 +36,15 @@ Although this FEP does not define specific uses of server-level actors, it's use
 
 * **Moderation:** A server-level actor may be used to federate moderation-related content (actor or domain blocks, post flags, etc.) or provide a publication proxy to shield the identity of moderators performing the actions.
 
-* **Announcements:** An server-level actor could be used to public server news. For example, it could publish content including announcements about new features, maintenance schedules, or updates.
+* **Announcements:** A server-level actor could be used to publish server news. For example, it could publish content including announcements about new features, maintenance schedules, or updates.
 
 * **Object Attribution:** Some server implementations allow some objects to be attributed to the server rather than an individual user or account.
 
-* **Administration:** A server-level actor could be used to share information about software issue (including reports from users), available updates, and security vulnerabilities and mitigations.
+* **Administration:** A server-level actor could be used to share information about software issues (including reports from users), available updates, and security vulnerabilities and mitigations.
   
 ## Discovery
 
-To discover an server-level actor's URI, query [WebFinger] with the server prefix as the resource query parameter.
+To discover a server-level actor's URI, query [WebFinger] with the server prefix as the resource query parameter.
 
 Example Request:
 ```
@@ -65,11 +65,11 @@ Response:
 ```
 The `subject` would typically be the resource URI. This proposal does not depend on any specific URI for `subject`, although the ActivityPub actor URI is recommended.
 
-The Server-level Actor's URI will be the `href` property of a `link` with a `rel` (relation type) property of `https://www.w3.org/ns/activitystreams#Service` ([W3C AS2 Service Primer][ActivityPubService]). The type of the Server-level Actor itself is not required to be the same as the relation type.
+The server-level actor's URI will be the `href` property of a `link` with a `rel` (relation type) property of `https://www.w3.org/ns/activitystreams#Service` ([W3C AS2 Service Primer][ActivityPubService]). The type of the server-level actor itself is not required to be the same as the relation type.
 
-The `https://www.w3.org/ns/activitystreams#Service` `rel` value may be replaced with `self` if there is no ambiguity between the server-level actor and user's actor in a single actor server (see discussion of [single-actor servers](#single-actor-servers)).
+The `https://www.w3.org/ns/activitystreams#Service` `rel` value may be replaced with `self` if there is no ambiguity between the server-level actor and the user's actor in a single-actor server (see discussion of [single-actor servers](#single-actor-servers)).
 
-A `http://webfinger.net/rel/profile-page` `rel` ([WebFinger Relations][WebFingerRels]) can be used to link to server metadata (possibly with multiple content types). However, the structure of the target metadata has not been defined at this time. For example, the following links refer to profile data in HTML and JSON-LD formats.
+An `http://webfinger.net/rel/profile-page` `rel` ([WebFinger Relations][WebFingerRels]) can be used to link to server metadata (possibly with multiple content types). However, the structure of the target metadata has not been defined at this time. For example, the following links refer to profile data in HTML and JSON-LD formats.
 
 ```json
 {
@@ -124,12 +124,12 @@ It's also possible that another FEP will define standard `rel` URIs for common r
 }
 ```
 
-In this example, the same actor used used for administration and moderation. However, the example would also be valid if the actors were different. It's possible that for some use cases a role might be further refined. For example, additional properties might specify a geographical region for a role.
+In this example, the same actor is used for administration and moderation. However, the example would also be valid if the actors were different. It's possible that for some use cases a role might be further refined. For example, additional properties might specify a geographical region for a role.
 
 
 ## <a id="single-actor-servers"></a> Single Actor Servers
 
-A developer of a single-actor (user actor) server may want that user to have a URI corresponding to the server prefix although it's not intended to be an server-level actor. This scenario, which is not expected to be a common one, can be supported by returning multiple links in the [WebFinger] response.
+A developer of a single-actor (user actor) server may want that user to have a URI corresponding to the server prefix although it's not intended to be a server-level actor. This scenario, which is not expected to be a common one, can be supported by returning multiple links in the [WebFinger] response.
 
 ```json
 {
@@ -149,9 +149,9 @@ A developer of a single-actor (user actor) server may want that user to have a U
 }
 ```
 
-If an application is only interested in a the Server Actor or User Actor specifically, it can use the `rel` query parameter to filter the links, as described in the [WebFinger] specification (if supported by the [Webfinger] service implementation).
+If an application is only interested in the Server Actor or user actor specifically, it can use the `rel` query parameter to filter the links, as described in the [WebFinger] specification (if supported by the [WebFinger] service implementation).
 
-For example, to only query the User Actor URI, the query would be:
+For example, to only query the user actor URI, the query would be:
 
 ```
 GET /.well-known/webfinger?resource=https://server.example/&rel=self
@@ -225,19 +225,19 @@ Some differences between the Mastodon implementation and this proposal include:
 
 * The `subject` is the Mastodon-specific account URI for the server-level actor rather than the recommended [ActivityPub] actor URI.
 
-Since no user-related actor link is provided for the server resource, the `self` `rel` value can be used without ambiguity
+Since no user-related actor link is provided for the server resource, the `self` `rel` value can be used without ambiguity.
 
 ## Related Proposals
 
 [FEP-2677] suggests using [NodeInfo] for a similar purpose. There are several disadvantages of this compared to using [WebFinger]. 
 
-* Although [WebFinger] is not required by the [ActivityPub] Recommendation, it is required for federation with most ActivityPub-based implementations (e.g., Mastodon and compatible implementations). [NodeInfo] is not required for federation, so requiring it's use for this purpose increases the complexity of federation with no benefits.
-* [WebFinger] has been standardized by the Internet Engineering Task Force (IETC). [NodeInfo] is defined informally.
+* Although [WebFinger] is not required by the [ActivityPub] Recommendation, it is required for federation with most ActivityPub-based implementations (e.g., Mastodon and compatible implementations). [NodeInfo] is not required for federation, so requiring its use for this purpose increases the complexity of federation with no benefits.
+* [WebFinger] has been standardized by the Internet Engineering Task Force (IETF). [NodeInfo] is defined informally.
 * [WebFinger] is already used to resolve resource identifiers and provide links to server-level metadata (e.g., profile page URLs). [NodeInfo] is primarily used for gathering and aggregating server metadata.
 * [FEP-2677] adds a new non-standard `rel` relation to the [NodeInfo] index document. This may have surprising effects on some consuming implementations. This proposal is using [WebFinger] in standard ways.
 * Given an [ActivityVocabulary] actor type is being used for the WebFinger `rel` value, a `as:Service` ([Primer][ActivityPubService]) is the type suggested by the W3C ActivityStreams Primers for this kind of resource rather than `as:Application` ([Primer][ActivityPubApp]). (Note this is distinct from the type specified in the server-level actor resource that's linked from WebFinger.)
 * [FEP-2677] only defines a singleton server-level actor. This proposal allows that use case but has more flexibility for advanced implementations.
-* [FEP-2677] Requires actors to have an `as:Application` type. This proposal has no constraints on the actor type. The `as:Service` URI is only used for the link relation type.
+* [FEP-2677] requires actors to have an `as:Application` type. This proposal has no constraints on the actor type. The `as:Service` URI is only used for the link relation type.
   
 Although the definition isn't clear, the "Application Actor" in [FEP-2677] appears to be a proxy for a software "application" (not defined, but appears to be a similar concept to "server" in this proposal). For example, there's a discussion about attaching application metadata to the actor. In this proposal, there is no server proxy actor (although that's not prohibited). There is a server WebFinger resource with linked server-level service actors, but the server resource is not necessarily an actor itself.
 

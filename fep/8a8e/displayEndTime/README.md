@@ -7,10 +7,10 @@ Label
 : Whether to display the endTime
 
 Comment
-: A property that defines whether the end time of an event should be displayed.
+: A property that defines whether the end time of an object, like for example an event, should be displayed.
 
 Domain
-: [displayEndTime](https://w3id.org/fep/8a8e/displayEndTime)
+: [as:Object](https://www.w3.org/ns/activitystreams#Object)
 
 Range
 : Boolean

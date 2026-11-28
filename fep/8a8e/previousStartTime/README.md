@@ -4,7 +4,7 @@ URI
 : `https://w3id.org/fep/8a8e/previousStartTime`
 
 Label
-: The event previous start time.
+: The event's previous start time.
 
 Comment
 : The events previous start time is the old start time before an event got postponed or rescheduled.

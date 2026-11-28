@@ -7,12 +7,12 @@
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "A property that defines whether the end time of an event should be displayed."
+        "@value": "A property that defines whether the end time of an object, like for example an event, should be displayed."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#domain": [
       {
-        "@id": "https://w3id.org/fep/8a8e/displayEndTime"
+        "@id": "https://www.w3.org/ns/activitystreams#Object"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
